@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historiador do Vale - O Mistério do Ramal 304</title>
+    <style>
+        /* ESTÉTICA ORDEM PARANORMAL - RETRO/DARK */
+        body {
+            background-color: #0d0d0d;
+            color: #b0b0b0;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* LAYOUT */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #1a1a1a;
+            border-left: 1px solid #333;
+            border-right: 1px solid #333;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        /* CABEÇALHO */
+        header {
+            background-color: #2b0c0c; /* Vermelho Sangue Seco */
+            padding: 30px;
+            text-align: center;
+            border-bottom: 4px solid #4a1414;
+            background-image: repeating-linear-gradient(45deg, #2b0c0c 25%, #220808 25%, #220808 50%, #2b0c0c 50%, #2b0c0c 75%, #220808 75%, #220808 100%);
+            background-size: 20px 20px;
+        }
+
+        h1.blog-title {
+            margin: 0;
+            font-size: 2.8em;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #e0e0e0;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        p.subtitle {
+            font-size: 0.9em;
+            color: #a0a0a0;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* NAVEGAÇÃO */
+        nav {
+            background-color: #111;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        nav a {
+            color: #777;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff3333;
+            text-decoration: line-through;
+        }
+
+        /* CONTEÚDO */
+        .content {
+            padding: 40px;
+        }
+
+        article {
+            margin-bottom: 40px;
+        }
+
+        h2.post-title {
+            color: #fff;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+            border-left: 5px solid #ff3333;
+            padding-left: 15px;
+        }
+
+        .meta-data {
+            font-size: 0.75em;
+            color: #555;
+            margin-bottom: 30px;
+            border-bottom: 1px dashed #333;
+            padding-bottom: 10px;
+        }
+
+        .post-body {
+            font-size: 1.05em;
+            text-align: justify;
+        }
+
+        strong {
+            color: #dcdcdc;
+        }
+
+        /* LINKS NO TEXTO */
+        .post-body a {
+            color: #cc0000;
+            text-decoration: none;
+            border-bottom: 1px dotted #cc0000;
+        }
+
+        .post-body a:hover {
+            background-color: #cc0000;
+            color: #000;
+        }
+
+        /* IMAGENS E MÍDIA */
+        .evidence-box {
+            background-color: #000;
+            border: 1px solid #444;
+            padding: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .evidence-placeholder {
+            width: 100%;
+            height: 150px;
+            background: repeating-linear-gradient(
+                45deg,
+                #111,
+                #111 10px,
+                #222 10px,
+                #222 20px
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+            border: 1px dashed #555;
+        }
+
+        .caption {
+            font-size: 0.7em;
+            color: #666;
+            margin-top: 8px;
+            display: block;
+            font-family: sans-serif;
+        }
+
+        /* MECÂNICA DE TEXTO OCULTO (JOGADORES PRECISAM SELECIONAR) */
+        ::selection {
+            background: #8a0000; /* Fundo vermelho sangue */
+            color: #fff; /* Texto branco */
+        }
+
+        .hidden-clue {
+            color: #1a1a1a; /* Mesma cor do fundo */
+            font-size: 0.9em;
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #1a1a1a; /* Borda invisível */
+            cursor: text;
+        }
+
+        .hidden-clue:hover {
+            color: #222; /* Levemente visível no hover para dar dica */
+        }
+
+        /* COMENTÁRIOS */
+        .comments-section {
+            background-color: #141414;
+            padding: 20px;
+            margin-top: 50px;
+            border-top: 2px solid #333;
+        }
+
+        .comment {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #222;
+        }
+
+        .comment-user {
+            font-weight: bold;
+            color: #667788;
+            font-size: 0.9em;
+        }
+
+        .comment-date {
+            font-size: 0.7em;
+            float: right;
+            color: #444;
+        }
+
+        .comment p {
+            margin: 5px 0 0;
+            font-size: 0.9em;
+            color: #999;
+        }
+
+        /* RODAPÉ */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.7em;
+            color: #444;
+            background-color: #0d0d0d;
+            border-top: 1px solid #222;
+        }
+        
+        .glitch-text {
+            animation: glitch 1s infinite;
+            display: inline-block;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); opacity: 1; }
+            20% { transform: translate(-2px, 2px); opacity: 0.8; }
+            40% { transform: translate(-2px, -2px); opacity: 0.9; }
+            60% { transform: translate(2px, 2px); opacity: 0.8; }
+            80% { transform: translate(2px, -2px); opacity: 0.9; }
+            100% { transform: translate(0); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 class="blog-title">HISTORIADOR DO VALE</h1>
+        <p class="subtitle">Arquivando o esquecido, antes que ele desapareça.</p>
+    </header>
+
+    <nav>
+        <a href="#">INÍCIO</a>
+        <a href="#">MAPAS</a>
+        <a href="#">RELATOS</a>
+        <a href="#">[CONTATO OFF-LINE]</a>
+    </nav>
+
+    <div class="content">
+        <article>
+            <h2 class="post-title">O Ramal Fantasma: A Verdade sobre Santa Lúcia das Almas</h2>
+            <div class="meta-data">
+                Postado por: <strong>Admin</strong> | Data: 12 de Agosto de 2025 | Tags: #Conspiração #MinasGerais #Ferrovias
+            </div>
+
+            <div class="post-body">
+                <p>Eu sempre disse aqui no blog: <em>"A ferrugem nunca mente."</em> Mas o que eu encontrei nos arquivos estaduais essa semana desafia essa lógica.</p>
+
+                <p>Todos nós conhecemos a história oficial de <strong>Santa Lúcia das Almas</strong>. A pequena cidade turística que se isolou após a catastrófica enchente de 2004. A tragédia destruiu a ponte principal e, supostamente, levou junto a antiga linha férrea que conectava o vale ao resto de Minas Gerais.</p>
+                
+                <p>É uma história triste. É uma história convincente. <strong>É uma mentira.</strong></p>
+
+                <p>Consegui acesso a um lote de diários de bordo antigos da companhia ferroviária, resgatados de um depósito úmido em BH. Eu estava procurando dados sobre locomotivas a vapor, mas encontrei o registro da <strong>Estação de Santa Lúcia</strong>.</p>
+
+                <div class="evidence-box">
+                    <div class="evidence-placeholder">
+                        [IMAGEM CORROMPIDA: TABELA_HORARIOS_98.JPG]
+                    </div>
+                    <span class="caption">Fig 1. Registro de Encerramento de Atividades. Note a data carimbada.</span>
+                </div>
+
+                <p>Segundo os documentos, a linha foi oficialmente desativada, os funcionários demitidos e a estação lacrada em <strong>1998</strong>. Seis anos antes da enchente.</p>
+
+                <p>Por que uma cidade que supostamente vivia seu auge econômico teria sua principal via de transporte cortada abruptamente? O relatório técnico cita "instabilidade estrutural no solo" e "risco biológico não especificado". Em 98. Anos antes de qualquer gota de chuva transbordar aquele rio.</p>
+
+                <p>E tem mais. Um seguidor do blog, um mochileiro chamado Pedro (user: <em>@Pedro_Mochila</em>), decidiu ir até lá conferir a estação abandonada na semana passada, ignorando meus avisos.</p>
+
+                <p>Ele me mandou uma mensagem de áudio antes do sinal cair. Disse que a estação não parece abandonada por burocracia. Disse que há malas de viagem apodrecendo no chão. Roupas. Brinquedos. Como se as pessoas tivessem largado tudo e corrido para... ou de... alguma coisa.</p>
+
+                <p>Ele mencionou ter encontrado um bilhete na bilheteria, datado de 1998, que contradiz toda a cronologia da cidade. Ele disse que ia pegar o papel e sair de lá.</p>
+                
+                <p>Isso foi há 5 dias. O perfil do Pedro foi desativado ontem. O telefone dele não completa a chamada. Só dá um som de... estática. Ou sussurros.</p>
+
+                <p>Se alguém estiver perto da Serra, <strong>NÃO VÁ</strong> até a estação antiga. Há algo errado com o tempo naquele lugar.</p>
+                
+                <br>
+                <div class="hidden-clue">
+                    NOTA PESSOAL (NÃO PUBLICAR): Recebi uma carta hoje cedo. Sem remetente. “Três vezes ouvi o início do mundo.
+No terceiro nascimento do som, não voltei ao começo.
+Segui adiante, passo por passo, sem saltos nem atalhos.
+
+Depois dele, caminhei assim:
+um, um, dois, três,
+e no final, repeti o eco.
+
+Quem entender a ordem, ouvirá o caminho.”"
+                </div>
+            </div>
+
+            <div class="comments-section">
+                <h3>Comentários Recentes</h3>
+                
+                <div class="comment">
+                    <span class="comment-user">Bateria</span> <span class="comment-date">13/08/2025</span>
+                    <p>Meu avô trabalhou nessa linha! Ele dizia que pararam de ir lá porque os maquinistas se recusavam a fazer o turno da noite. Diziam que viam coisas nos trilhos que não eram animais.</p>
+                </div>
+
+                <div class="comment">
+                    <span class="comment-user">Iris</span> <span class="comment-date">14/08/2025</span>
+                    <p>Passei de carro perto da entrada da cidade mês passado. O GPS ficou maluco. Jurava que vi uma torre de rádio velha piscando, mas não tem nada no mapa. Lugarzinho bizarro.</p>
+                </div>
+
+                <div class="comment">
+                    <span class="comment-user">[USUÁRIO DELETADO]</span> <span class="comment-date">--/--/----</span>
+                    <p>A enchente não foi água. Foi para lavar o sangue.</p>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <footer>
+        &copy; 2025 Historiador do Vale. <span class="glitch-text"> Eles estão observando </span> Todos os direitos reservados.
+    </footer>
+</div>
+
+</body>
+</html>
